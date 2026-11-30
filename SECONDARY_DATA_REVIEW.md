@@ -1,0 +1,14 @@
+# SECONDARY_DATA_REVIEW.md — what applies, from sources; no approval assumed
+
+**Status: undetermined. I have not obtained, and do not assume, any approval, exemption or "not human subjects" decision.** This is a pointer for the faculty PI / UT Dallas OHSP, not legal advice.
+
+## What the sources say
+- **Federal rule** (45 CFR 46.104(d)(4), eCFR: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46): a secondary-research exemption exists *if at least one* listed criterion is met, the first being that the identifiable private information is **publicly available**; other prongs concern identities not being readily ascertainable, no contact, and no re-identification. HHS decision charts (https://www.hhs.gov/ohrp/sites/default/files/human-subject-regulations-decision-charts-2018-requirements.pdf) frame this as "may be exempt", i.e. an institutional determination, not automatic. (My search excerpt was truncated; the other prongs' exact wording was not read.)
+- **UT Dallas:** its Office of Human Subjects Protections states that exemption determinations are made by OHSP, not the investigator, and that "no human subjects research activities … until after IRB approval … includes … data analysis" (FAQ: https://research.utdallas.edu/compliance/human-subjects-protections/frequently-asked-questions ; determination page: https://research.utdallas.edu/compliance/human-subjects-protections/obtaining-irb-approval/research-determination ; exemption categories: https://research.utdallas.edu/compliance/human-subjects-protections/resources/exemption-categories). I read only search-result excerpts, not the pages; details may differ.
+- **Dataset facts (verified):** CC-BY-4.0 public Zenodo release; the participants' consent text in the authors' collection scripts says data "may be released to the public" and "may be used in future research", all data "anonymous", but a **hardware identifier (MAC address) is included**. Whether that makes the data "identifiable" is for the IRB, not me. (UTD's glossary warns de-identified data may still permit probabilistic re-identification.)
+
+## What I did meanwhile (independent artifact inspection, within no-reidentification limits)
+Hashed device IDs on ingest (keyed HMAC, salt kept local), never print/publish raw IDs or file names, no linkage to other datasets, no attempt to identify anyone, no held-out outcome inspection. These are my precautions, not a regulatory determination.
+
+## Suggested ask to the PI
+Submit a research-determination request to OHSP describing: public CC-BY dataset (source, consent language above), presence of MAC-address field, hashing protocol, no contact/no re-identification, analysis-only. Keep the held-out evaluation unrun until the determination is in hand (my recommendation; the reviewer may decide otherwise).

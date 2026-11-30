@@ -1,0 +1,27 @@
+loaded episodes: train 122, calibration 70; held-out opened: 0
+shots per episode (train): median 291, min 19, zero-shot episodes 0
+
+[1] grouped 4-fold CV over 21 TRAIN device groups (out-of-fold scores)
+    shot-level AUC light/strong vs none: 0.896  (n shots 35071, cheating share 0.55)
+    episode-level AUC ease_light  vs none: 1.000  (pos eps 32, neg eps 50)
+    episode-level AUC ease_strong vs none: 1.000  (pos eps 21, neg eps 50)
+    episode-level AUC gan_group0  vs none: 0.872  (pos eps 15, neg eps 50)  [GAN never in training]
+    episode-level AUC gan_group1  vs none: 0.960  (pos eps 4, neg eps 50)  [GAN never in training]
+
+[2] calibration: bona fide shots 8473, bona fide episodes 30 from 10 device groups
+    tau_shot (shot FPR target 1%) = 0.9227
+    tau_ep   (episode FPR target 5%, mean-score rule) = 0.3946
+    episode-FPR resolution with 30 negatives: one episode = 3.3%; a 1% episode FPR cannot be calibrated or verified at this N
+
+[3] calibration-group diagnostics (development only; thresholds came from the bona fide rows of this same set,
+    so FPR rows are in-sample by construction)
+    condition      eps | shot-level flagged share   | episode: mean-score >= tau_ep      | episode: any shot >= tau_shot
+    none            30 |   1.0% of  8473 shots     |  1/30 =    3%  (95% CP 0.00-0.17) | 14/30 =   47%
+    ease_light      19 |  44.9% of  5067 shots     | 19/19 =  100%  (95% CP 0.82-1.00) | 19/19 =  100%
+    ease_strong     14 |  64.4% of  3567 shots     | 14/14 =  100%  (95% CP 0.77-1.00) | 14/14 =  100%
+    gan_group0       6 |   1.2% of   837 shots     |  2/ 6 =   33%  (95% CP 0.04-0.78) |  3/ 6 =   50%
+    gan_group1       1 |   0.0% of   145 shots     |  0/ 1 =    0%  (95% CP 0.00-0.97) |  0/ 1 =    0%
+    Note: with a 1% shot-FPR threshold, 'any shot flagged' flags bona fide episodes at the rate shown in the
+    'none' row of the last column: shot FPR and episode FPR are different quantities.
+
+SMOKE TEST COMPLETE: pipeline ran end-to-end; held-out untouched.

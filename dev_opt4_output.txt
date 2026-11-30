@@ -1,0 +1,2 @@
+OPT4 device-group CV                    shot AUC 0.895 | episode AUC light 1.000 strong 1.000 GAN0 0.780
+OPT4 session-level CV (authors-style)   shot AUC 0.899 | episode AUC light 1.000 strong 1.000 GAN0 0.815

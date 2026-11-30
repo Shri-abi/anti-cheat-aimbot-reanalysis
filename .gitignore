@@ -1,0 +1,10 @@
+.venv/
+extracted/
+private/
+archives/data.zip
+model/
+__pycache__/
+*.pyc
+# pseudonymised per-episode tables stay local until the secondary-data determination is answered
+episode_index.csv
+device_split.csv

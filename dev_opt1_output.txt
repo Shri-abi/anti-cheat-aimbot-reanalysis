@@ -1,0 +1,21 @@
+seed 0 done; shot AUC (CV) 0.898
+seed 1 done; shot AUC (CV) 0.900
+seed 2 done; shot AUC (CV) 0.900
+
+OPT1  50 epochs, seeds [0, 1, 2]: grouped-CV shot AUC mean 0.899 (range 0.898-0.900)
+OPT2  episode rules; AUC = grouped-CV over train groups; TPR = calibration groups at ep-FPR target 5% (30 negatives)
+ rule mean:  realised calibration episode FPR per seed [np.float64(0.033), np.float64(0.033), np.float64(0.033)]
+   ease_light  episode AUC 1.000 [1.000-1.000]   TPR 1.00 [1.00-1.00]  (cal n=19)
+   ease_strong episode AUC 1.000 [1.000-1.000]   TPR 1.00 [1.00-1.00]  (cal n=14)
+   gan_group0  episode AUC 0.848 [0.823-0.885]   TPR 0.28 [0.17-0.33]  (cal n=6)
+   gan_group1  episode AUC 0.945 [0.905-0.965]   TPR 0.00 [0.00-0.00]  (cal n=1)
+ rule frac:  realised calibration episode FPR per seed [np.float64(0.033), np.float64(0.033), np.float64(0.033)]
+   ease_light  episode AUC 1.000 [1.000-1.000]   TPR 1.00 [1.00-1.00]  (cal n=19)
+   ease_strong episode AUC 1.000 [1.000-1.000]   TPR 1.00 [1.00-1.00]  (cal n=14)
+   gan_group0  episode AUC 0.610 [0.597-0.623]   TPR 0.00 [0.00-0.00]  (cal n=6)
+   gan_group1  episode AUC 0.898 [0.875-0.915]   TPR 0.00 [0.00-0.00]  (cal n=1)
+ rule top25:  realised calibration episode FPR per seed [np.float64(0.033), np.float64(0.033), np.float64(0.033)]
+   ease_light  episode AUC 1.000 [1.000-1.000]   TPR 1.00 [1.00-1.00]  (cal n=19)
+   ease_strong episode AUC 1.000 [1.000-1.000]   TPR 1.00 [1.00-1.00]  (cal n=14)
+   gan_group0  episode AUC 0.809 [0.796-0.829]   TPR 0.22 [0.00-0.33]  (cal n=6)
+   gan_group1  episode AUC 0.913 [0.880-0.935]   TPR 0.00 [0.00-0.00]  (cal n=1)

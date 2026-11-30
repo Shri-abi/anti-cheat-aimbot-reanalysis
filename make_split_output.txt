@@ -1,0 +1,42 @@
+device groups per split and stratum:
+   ('S_gan', 'calibration') 6
+   ('S_gan', 'heldout') 6
+   ('S_gan', 'train') 12
+   ('S_other', 'calibration') 4
+   ('S_other', 'heldout') 4
+   ('S_other', 'train') 9
+
+episode coverage per split (structure only: collection x condition):
+   ('calibration', '1', 'ease_light') 9
+   ('calibration', '1', 'ease_strong') 9
+   ('calibration', '1', 'none') 18
+   ('calibration', '2', 'gan_group0') 1
+   ('calibration', '2', 'gan_group1') 1
+   ('calibration', '2', 'none') 2
+   ('calibration', '3', 'ease_light') 10
+   ('calibration', '3', 'ease_strong') 5
+   ('calibration', '3', 'gan_group0') 5
+   ('calibration', '3', 'none') 10
+   ('heldout', '1', 'ease_light') 4
+   ('heldout', '1', 'ease_strong') 4
+   ('heldout', '1', 'none') 8
+   ('heldout', '2', 'gan_group0') 3
+   ('heldout', '2', 'gan_group1') 3
+   ('heldout', '2', 'none') 6
+   ('heldout', '3', 'ease_light') 12
+   ('heldout', '3', 'ease_strong') 6
+   ('heldout', '3', 'gan_group0') 6
+   ('heldout', '3', 'none') 12
+   ('train', '1', 'ease_light') 10
+   ('train', '1', 'ease_strong') 10
+   ('train', '1', 'none') 20
+   ('train', '2', 'gan_group0') 4
+   ('train', '2', 'gan_group1') 4
+   ('train', '2', 'none') 8
+   ('train', '3', 'ease_light') 22
+   ('train', '3', 'ease_strong') 11
+   ('train', '3', 'gan_group0') 11
+   ('train', '3', 'none') 22
+
+sessions per split: {'heldout': 13, 'calibration': 15, 'train': 25}
+sessions assigned to >1 split: 0

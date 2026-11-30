@@ -1,0 +1,9 @@
+OPT3 collection-3-only: train eps 66 (10 groups), calibration eps 30
+ seed 0: calibration bona fide episodes 10, episode FPR 0.00
+   ease_light  n=10 episode TPR 1.00  episode AUC vs none 1.000  shot flagged 0.53
+   ease_strong n= 5 episode TPR 1.00  episode AUC vs none 1.000  shot flagged 0.72
+   gan_group0  n= 5 episode TPR 0.40  episode AUC vs none 0.860  shot flagged 0.04
+ seed 1: calibration bona fide episodes 10, episode FPR 0.00
+   ease_light  n=10 episode TPR 1.00  episode AUC vs none 1.000  shot flagged 0.51
+   ease_strong n= 5 episode TPR 1.00  episode AUC vs none 1.000  shot flagged 0.70
+   gan_group0  n= 5 episode TPR 0.40  episode AUC vs none 0.860  shot flagged 0.03

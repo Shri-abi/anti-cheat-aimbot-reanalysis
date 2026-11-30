@@ -1,0 +1,21 @@
+== condition position among the 4 randomised test games (all 22 sessions; structure only) ==
+  none        counts by position [10, 5, 3, 4]  chi2=5.27 (df 3) p=0.15
+  ease_light  counts by position [5, 4, 8, 5]  chi2=1.64 (df 3) p=0.65
+  ease_strong counts by position [3, 10, 6, 3]  chi2=6.00 (df 3) p=0.11
+  gan_group0  counts by position [4, 3, 5, 10]  chi2=5.27 (df 3) p=0.15
+  (4 conditions x 22 sessions; a random.shuffle design predicts uniform positions; deviations here are small-sample
+   noise or not cannot be told apart -> analyses should adjust for position or use order-stratified comparisons)
+
+== development-only paired outcomes, collection 3 test games: 16 sessions, 15 device groups, 64 episodes ==
+  sessions with all 4 conditions: 16 of 16 | episodes with zero shots: 0
+  paired difference vs 'none' within session (mean; 95% cluster bootstrap over device groups, 2000 reps):
+   instant-hit accuracy (pp)  ease_light  mean   10.21  CI [   2.34,   18.03]  n=16
+   instant-hit accuracy (pp)  ease_strong mean   26.77  CI [  18.56,   35.26]  n=16
+   instant-hit accuracy (pp)  gan_group0  mean   12.20  CI [   4.10,   20.22]  n=16
+   frags                      ease_light  mean    4.81  CI [   3.13,    6.56]  n=16
+   frags                      ease_strong mean   10.81  CI [   8.25,   13.33]  n=16
+   frags                      gan_group0  mean    3.75  CI [   1.80,    5.47]  n=16
+   damage                     ease_light  mean  374.50  CI [ 185.59,  573.31]  n=16
+   damage                     ease_strong mean  983.62  CI [ 791.76, 1186.69]  n=16
+   damage                     gan_group0  mean  343.62  CI [  97.40,  537.95]  n=16
+  (descriptive; the minimum-advantage criterion in AIMBOT_STUDY_FEASIBILITY.md is evaluated on the locked set only)
