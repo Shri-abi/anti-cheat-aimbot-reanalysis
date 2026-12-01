@@ -14,3 +14,6 @@ Stored in `archives/` (outside any scratchpad). Re-verified this session by down
 - Paper: arXiv 2205.07060 (read earlier); IEEE Trans. Games DOI 10.1109/TG.2022.3173450 (not read).
 - `extracted/` holds the unzipped archives (contains raw `hwid`s in JSON and file names): **local only, never publish**. `private/` holds the pseudonymisation salt and per-episode outcomes: **local only**.
 - Extraction was into its own directory; scripts live elsewhere; no archive content was executed.
+
+## Repository note (2026-12-01)
+`archives/code.zip` was committed in the first commit and has been untracked since. It contains the authors' aimbot parameters and Windows mouse-emulation code and no license file (MIT is declared in the GitHub repository), so it is not redistributed here: obtain it from the Zenodo link above and verify the checksum. The first commit still contains it; history was not rewritten.

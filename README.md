@@ -1,10 +1,20 @@
-# aimbot_reanalysis/
-Offline reanalysis of the released GAN-Aimbots recordings. Start with `AUDIT.md`. `SOURCES.md` (provenance), `COMPAT.md`, `SECONDARY_DATA_REVIEW.md`.
-Code: `common.py`, `build_index.py`, `make_split.py`, `audit_dev.py`, `detector.py`, `smoke_test.py`. Run with `.venv/bin/python -E -s <script>`.
-**Local only, never publish:** `extracted/` (raw hwids), `private/` (salt, outcomes), `archives/` may be redistributed only under CC-BY attribution. Pseudonymous outputs (`episode_index.csv`, `device_split.csv`, `*_output.txt`) contain no raw IDs (checked).
-No aimbot code run. Held-out device groups unopened.
+# GAN-Aimbots offline reanalysis (defense research, development stage)
 
-## Results and use
-`RESULTS_DEV.md` (development-only experiments), `dev_experiments.py` (options 1–4), `train_final.py` + `score_episode.py` (offline scorer).
-Reproduction caveat: pseudonyms (hence the split) depend on a secret local salt (`private/salt.key`). Without it the split cannot be regenerated; share the salt privately with a reviewer, or re-pseudonymise and re-freeze a new split before any held-out run.
-Held-out evaluation: **not run**; blocked on frozen analysis choices and the secondary-data determination.
+Offline analysis of the released GAN-Aimbots recordings (Kanervisto et al.; Zenodo 10.5281/zenodo.6345323; data CC-BY-4.0, authors' code MIT). Analysis of saved ViZDoom recordings only: no aimbot code is run here and nothing connects to a game. Not validated for any commercial game.
+Status: audit and development-only experiments done; **held-out evaluation not run** (`FINAL_EVAL_PLAN.md`). Results: `RESULTS_DEV.md`. Audit: `AUDIT.md`. Sources and credits: `SOURCES.md`. AI assistance: this project was developed with Claude Code (see commit trailers).
+
+## Offline demo
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python make_synthetic_recordings.py synthetic_recordings
+.venv/bin/python score_episode.py synthetic_recordings/*.json
+```
+`score_episode.py` works from any directory (`--model-dir DIR` overrides the default `model/`). It needs a checkpoint (below). The synthetic recordings test plumbing only; their scores mean nothing.
+
+## Checkpoint
+The development checkpoint is not in the repository (a model derived from participant data; secondary-data review pending). Create it:
+1. Download `data.zip` and `code.zip` from the Zenodo record, verify MD5 (`SOURCES.md`), extract data to `extracted/data/`.
+2. `build_index.py` (creates `private/salt.key`, `episode_index.csv`, `private/episode_outcomes.csv`), then `make_split.py`.
+3. `train_final.py [epochs=50] [seed=0]` writes `model/detector_dev.pt` and `model/thresholds.json`.
+Caveat: pseudonyms, and therefore the split, depend on the random salt generated in step 2. A fresh salt gives a different split from the one used for the reported results; to reproduce those exactly the original salt is needed.
+Run scripts with `python -E -s`; keep `extracted/` and `private/` local (raw device identifiers).
